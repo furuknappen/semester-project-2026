@@ -22,11 +22,16 @@
   body {
     @apply text-dark-text dark:text-light-text bg-background-light dark:bg-background-dark;
   }
+  .focus{
+    @apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current 
+  }
 }
 
 @theme {
   /* fuchsia-600 */
   --color-primary: #432DD7;
+  --color-logo-light: rgb(54, 53, 53);
+  --color-logo-dark: #dadbdd;
 
   /* fuchsia-700 */
   --color-primary-hover: oklch(37.9% 0.146 265.522);
