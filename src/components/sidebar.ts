@@ -52,7 +52,7 @@ if (
     }
    }
    keep.forEach((node) => {
-    for(const child of node.children){
+    for(const child of Array.from(node.children)){
       const isPartOfSidebar = sidebarRoot.contains(child) || toggleSidebarBtn.contains(child)
       if(!keep.has(child) && !isPartOfSidebar){
         child.toggleAttribute("inert", shouldBlock)

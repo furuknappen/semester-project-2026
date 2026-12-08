@@ -16,8 +16,6 @@ export function isFailure<T, E>(result: Result<T, E>): result is Failure<E> {
   }
 }
 
-
-
 export class ApiError extends Error {
   public status: number;
 

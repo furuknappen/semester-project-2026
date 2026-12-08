@@ -46,7 +46,7 @@ export function renderListingDetails(listing: Listing) {
   description.textContent = listing.description;
 
   const updated = document.getElementById("updated") as HTMLElement;
-  updated.textContent = new Date(listing.updated).toLocaleString()
+  updated.textContent = new Date(listing.updated).toLocaleString();
 
   const title = document.getElementById("title") as HTMLElement;
   title.textContent = listing.title;
@@ -57,34 +57,50 @@ export function renderListingDetails(listing: Listing) {
   }
 
   const tagDiv = document.getElementById("tag-div") as HTMLElement;
-    if (listing.tags.length) {
+  if (listing.tags.length) {
     const tags = cleanUpTags(listing.tags);
 
     tags.forEach((tag) => {
-      const pill = document.createElement("span")
-      pill.textContent = tag
-      pill.classList.add("border-2", "border-primary", "rounded-full", "py-1", "px-3", "mx-1")
+      const pill = document.createElement("span");
+      pill.textContent = tag;
+      pill.classList.add(
+        "border-2",
+        "border-primary",
+        "rounded-full",
+        "py-1",
+        "px-3",
+        "mx-1",
+      );
 
-    tagDiv.append(pill);
-    // tagDiv.textContent = pill
-    })
-    
-
-
-
+      tagDiv.append(pill);
+      // tagDiv.textContent = pill
+    });
   }
 
+  const placeBidForm = document.getElementById("place-bid-form") as HTMLFormElement
+  const now = new Date();
+  const ends = new Date(listing.endsAt);
+   const errorInfoP = document.getElementById(
+      "bid-info",
+    ) as HTMLParagraphElement;
 
+  if (now > ends) {
+    const bidBtn = document.getElementById("submit-bid") as HTMLButtonElement;
+    bidBtn.disabled = true;
+    bidBtn.classList.add("active:not-translate-y-1", "bg-gray-400");
+        bidBtn.classList.remove("active:not-translate-y-1");
+     errorInfoP.textContent =
+        "Auction has ended, you cant bid on this listing";
+      placeBidForm.append(errorInfoP);
+  }
 
-  // TODO check again when posts are published
-  const placeBidForm = document.getElementById("place-bid-form");
   placeBidForm?.addEventListener("submit", async (e) => {
     e.preventDefault();
-
+ console.log("click")
     const target = e.currentTarget as HTMLFormElement;
     const formData = new FormData(target);
     const data = Object.fromEntries(formData) as unknown as { bid: string };
-  
+
     const bidInNumber = Number(data.bid);
 
     if (bidInNumber === 0) return;
@@ -94,11 +110,9 @@ export function renderListingDetails(listing: Listing) {
     if (result.ok) {
       window.location.reload();
     } else {
-      const errorInfoP = document.getElementById(
-        "bid-info",
-      ) as HTMLParagraphElement;
       errorInfoP.textContent = "";
       errorInfoP.append(result.error.message);
+      placeBidForm.append(errorInfoP);
     }
   });
 }
