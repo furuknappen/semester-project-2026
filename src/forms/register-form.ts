@@ -1,8 +1,5 @@
 import { registerUser } from "../api/authService.ts";
-import {
-  displayError,
-  removeDisplayError,
-} from "../utils/formErrorDisplay.ts";
+import { displayError, removeDisplayError } from "../utils/formErrorDisplay.ts";
 
 interface RegistrationData {
   name: string;
@@ -20,18 +17,6 @@ interface RegistrationFormData {
   imageAlt: string;
   password1: string;
   password2: string;
-}
-
-async function onRegisterSubmit(formData: RegistrationData): Promise<void> {
-  const result = await registerUser(formData);
-  if (result.ok) {
-    window.location.href = "./login.html";
-  } else {
-    const errorP = document.getElementById(
-      "error-request",
-    ) as HTMLParagraphElement;
-    errorP.textContent = result.error.message;
-  }
 }
 
 const EMAIL_CRITERIA = "stud.noroff.no";
@@ -121,11 +106,26 @@ form?.addEventListener("submit", async (e) => {
             url: imageUrl.trim(),
             alt: imageAlt.trim(),
           }
-        : null,
+        : undefined,
       email: email,
       password: password1,
     };
 
-    await onRegisterSubmit(registrationData);
+    const result = await registerUser(registrationData);
+    if (result.ok) {
+      window.location.href = "../login.html";
+    } else {
+      const errorP = document.getElementById(
+        "form-error",
+      ) as HTMLParagraphElement;
+      errorP.classList.add("text-red-500",
+    "px-2",
+    "my-2",
+    "justify-center",
+    "bg-red-200",
+    "rounded-xl",
+    "font-sm",)
+      errorP.textContent = result.error.message;
+    }
   }
 });

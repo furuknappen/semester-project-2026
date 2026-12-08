@@ -12,7 +12,7 @@ export async function getSearchResult(
 ): Promise<Result<SearchResponse, Error>> {
   try {
     const response = await get<SearchResponse>(
-      `/auction/listings/search?q=${encodeURIComponent(query)}`,
+      `/auction/listings/search?page=1&limit=12&q=${encodeURIComponent(query)}`,
     );
 
     if (!response) {

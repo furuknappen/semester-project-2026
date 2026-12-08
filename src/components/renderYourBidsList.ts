@@ -15,11 +15,11 @@ export async function renderYourBidsList(userName: string) {
       h2.textContent = `Listings you have bid on`;
     } else {
       h2.textContent = `Listings ${userName} have bid on`;
-    } 
+    }
 
     bidSection?.append(h2);
 
- if (result.value.data.length === 0) {
+    if (result.value.data.length === 0) {
       const infoEmpty = document.createElement("p");
       if (
         userName === localStorageUtil.load<LoginResponse>("user")?.data.name
@@ -32,14 +32,25 @@ export async function renderYourBidsList(userName: string) {
     }
 
     const ul = document.createElement("ul");
-    ul.classList.add("divide-y", "divide-line-light");
-
-    result.value.data.forEach((bid) => {
-      if (!bid.listing) return;
+    ul.classList.add(
+      "divide-y",
+      "divide-line-light",
+      "overflow-y-auto",
+      "max-h-80",
+    );
+    const bids = result.value.data;
+    const listings = bids
+      .map((bid) => bid.listing)
+      .filter((listing) => !!listing);
+    const uniqueListings = new Set(listings.map((listing) => listing.id));
+    // debugger
+    uniqueListings.forEach((listingId) => {
+      const listing = listings.find((listing) => listing.id === listingId);
+      if (!listing) return;
       const listElement = document.createElement("li");
-      console.log(bid.listing.id);
+  
       const listRow = document.createElement("a");
-      listRow.href = `./listingDetailsPage.html?id=${bid.listing.id}`;
+      listRow.href = `./listingDetailsPage.html?id=${encodeURIComponent(listing.id)}`;
       listRow.classList.add("flex", "items-center", "justify-between", "my-1");
 
       const imageDiv = document.createElement("article");
@@ -48,8 +59,8 @@ export async function renderYourBidsList(userName: string) {
       image.classList.add("object-cover", "aspect-9/6", "w-full", "rounded-md");
 
       const cameraImg = "./public/noImageFound.jpg";
-      image.src = bid.listing.media[0]?.url ?? null;
-      image.alt = bid.listing.media[0]?.alt ?? "No alt-text provided";
+      image.src = listing.media[0]?.url ?? null;
+      image.alt = listing.media[0]?.alt ?? "No alt-text provided";
       image.onerror = () => {
         image.onerror = null;
         image.src = cameraImg;
@@ -57,10 +68,10 @@ export async function renderYourBidsList(userName: string) {
       imageDiv.append(image);
       const title = document.createElement("span");
       title.classList.add("line-clamp-2", "break-words", "flex-1", "m-2");
-      title.textContent = bid.listing.title;
+      title.textContent = listing.title;
 
       const timeLeft = document.createElement("span");
-      startCountdown(timeLeft, bid.listing.endsAt);
+      startCountdown(timeLeft, listing.endsAt);
 
       listRow.append(imageDiv, title, timeLeft);
       listElement.append(listRow);

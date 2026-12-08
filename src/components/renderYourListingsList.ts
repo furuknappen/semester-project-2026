@@ -16,31 +16,36 @@ export async function renderYourListingsList(userName: string) {
     if (userName === localStorageUtil.load<LoginResponse>("user")?.data.name) {
       h2.textContent = `Listings you have created`;
     } else {
-      h2.textContent = `Listings ${userName} have bid on`;
-    } 
+      h2.textContent = `Listings ${userName} have created`;
+    }
 
     listingSection?.append(h2);
 
- if (result.value.data.length === 0) {
+    if (result.value.data.length === 0) {
       const infoEmpty = document.createElement("p");
       if (
         userName === localStorageUtil.load<LoginResponse>("user")?.data.name
       ) {
         infoEmpty.textContent = `You have not bid on anything yet`;
       } else {
-        infoEmpty.textContent = `${userName} has not bid on anything yet`;
+        infoEmpty.textContent = `${userName} has not created any listings yet`;
       }
       listingSection?.append(infoEmpty);
     }
 
     const ul = document.createElement("ul");
-    ul.classList.add("divide-y", "divide-line-light");
+    ul.classList.add(
+      "divide-y",
+      "divide-line-light",
+      "overflow-y-auto",
+      "max-h-80",
+    );
 
     result.value.data.forEach((listing) => {
       const listElement = document.createElement("li");
 
       const listRow = document.createElement("a");
-      listRow.href = `./listingDetailsPage.html?id=${listing.id}`
+      listRow.href = `./listingDetailsPage.html?id=${listing.id}`;
       listRow.classList.add("flex", "items-center", "my-1", "my-2");
 
       const imageDiv = document.createElement("article");
@@ -69,7 +74,7 @@ export async function renderYourListingsList(userName: string) {
       highestBid.classList.add("w-28", "text-right");
       if (listing.bids && listing.bids.length > 0) {
         const highest = Math.max(...listing.bids.map((bid) => bid.amount));
-        highestBid.textContent = `${highest},-`;
+        highestBid.textContent = `${highest} $`;
       } else {
         highestBid.textContent = "No bids yet";
       }

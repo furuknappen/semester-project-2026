@@ -9,15 +9,16 @@ export function createListing(listing: Listing, parentDiv: HTMLUListElement): ()
     "gap-6",
    "justify-center",
     "grid-cols-1",
-    "md:grid-cols-2",
-    "2xl:grid-cols-3",
-    "lg:self-center",
     "mx-auto",
+    "md:grid-cols-2",
+    "lg:self-center",
+    "2xl:grid-cols-3",
   );
+  parentDiv.setAttribute("role", "list")
 
   const listingContainer = document.createElement("li");
   const listingDiv = document.createElement("article");
-  listingDiv.classList.add("content-container", "md:max-w-80", "relative", "flex", "flex-col", "h-full" );
+  listingDiv.classList.add("content-container", "md:max-w-76", "relative", "flex", "flex-col", "h-full" );
 
   const image = document.createElement("img");
   image.classList.add("object-cover", "aspect-9/6", "w-full", "rounded-t-xl");
@@ -29,7 +30,7 @@ export function createListing(listing: Listing, parentDiv: HTMLUListElement): ()
   image.onerror = () => {
     image.onerror = null;
     image.src = cameraImg;
-    image.alt = "No image available"
+    image.alt = ""
   };
 
   const textSection = document.createElement("div");
@@ -75,10 +76,10 @@ export function createListing(listing: Listing, parentDiv: HTMLUListElement): ()
 
   const timeLabel = document.createElement("span");
   timeLabel.classList.add("sr-only")
-  timeLabel.textContent = "Time left:"
+  timeLabel.textContent = "Time left: "
 
   const timeText = document.createElement("span");
-  timeLeft.append(timeText);
+  timeLeft.append(timeLabel, timeText);
 
   const stopCountdown = startCountdown(timeText, listing.endsAt);
 
@@ -103,11 +104,11 @@ export function createListing(listing: Listing, parentDiv: HTMLUListElement): ()
   highestBidText.textContent = "Highest bid";
 
   const highestBidNumber = document.createElement("dd");
-  highestBidNumber.classList.add("text-2xl", "font-bold", "mr-2");
+  highestBidNumber.classList.add("text-lg", "font-bold");
 
   if (listing.bids && listing.bids.length > 0) {
     const highest = Math.max(...listing.bids.map((bid) => bid.amount));
-    highestBidNumber.textContent = `${new Intl.NumberFormat("nb-NO").format(highest)},-`;
+    highestBidNumber.textContent = `${new Intl.NumberFormat("nb-NO").format(highest)} $`;
   } else {
     highestBidNumber.textContent = "No bids yet";
   }

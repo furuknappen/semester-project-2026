@@ -5,13 +5,19 @@ import { type PaginatedListingsResponse } from "../hooks/getPaginatedAllListings
 const prevBtn = document.getElementById("prev-btn") as HTMLButtonElement;
 const nextBtn = document.getElementById("next-btn") as HTMLButtonElement;
 
-let fetchPage: (current: number, per: number) => Promise<PaginatedListingsResponse | void>;
+let fetchPage: (
+  current: number,
+  per: number,
+) => Promise<PaginatedListingsResponse | void>;
 let renderFunction: (listings: Listing[]) => void;
 let currentPage: number;
 let postsPerPage: number;
 
 export function addPagination(
-  fetchData: (current: number, per: number) => Promise<PaginatedListingsResponse| void>,
+  fetchData: (
+    current: number,
+    per: number,
+  ) => Promise<PaginatedListingsResponse | void>,
   renderCards: (listings: Listing[]) => void,
   current: number,
   perPage: number,
@@ -29,8 +35,8 @@ function updatePaginationBtns(meta: Meta) {
 }
 
 export function resetPagination(meta: Meta) {
-currentPage = 1
-updatePaginationBtns(meta)
+  currentPage = 1;
+  updatePaginationBtns(meta);
 }
 
 prevBtn?.addEventListener("click", async () => {
@@ -55,9 +61,4 @@ nextBtn?.addEventListener("click", async () => {
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
   }
-
-
-
-
-
 });

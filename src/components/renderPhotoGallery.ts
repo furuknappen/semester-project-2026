@@ -131,6 +131,13 @@ export function renderPhotoGallery(listing: Listing) {
     prevCarouselBtn instanceof HTMLButtonElement &&
     nextCarouselBtn instanceof HTMLButtonElement
   ) {
+
+    if(listing.media.length <= 4) {
+      prevCarouselBtn.classList.add("hidden")
+      nextCarouselBtn.classList.add("hidden")
+    }
+
+
     const scrollByOne = (direction: 1 | -1): void => {
       const thumb = scroller.querySelector("li");
       const step = thumb ? thumb.offsetWidth + 16 : scroller.clientWidth;

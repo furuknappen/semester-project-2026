@@ -28,6 +28,7 @@ function renderHeader() {
   if (sidebarToggle && isLoggedIn()) sidebarToggle.hidden = false
 
 
+
   const homeUrl = import.meta.env.BASE_URL
   const logo = document.getElementById("logo-anchor") as HTMLAnchorElement | null
   if (logo) logo.href= homeUrl
@@ -118,6 +119,13 @@ function renderHeader() {
       link.setAttribute("aria-current", "page")
     }
   })
+
+
+  
+  const backBtn = document.getElementById("back-btn")
+  if(!backBtn) {return} else {
+    backBtn.addEventListener("click", () => history.back())
+  }
 
 }
 

@@ -1,5 +1,6 @@
 import { postBid } from "../hooks/postBid";
 import type { Listing } from "../types";
+import { cleanUpTags } from "../utils/CleanUpTags";
 import { startCountdown } from "../utils/timeCountDown";
 
 export function renderListingDetails(listing: Listing) {
@@ -18,7 +19,7 @@ export function renderListingDetails(listing: Listing) {
 
   if (listing.bids && listing.bids.length > 0) {
     const highest = Math.max(...listing.bids.map((bid) => bid.amount));
-    highestBidNumber.textContent = `${highest},-`;
+    highestBidNumber.textContent = `${highest} $`;
   } else {
     highestBidNumber.textContent = "No bids yet";
   }
@@ -40,13 +41,13 @@ export function renderListingDetails(listing: Listing) {
 
   const id = document.getElementById("sale-id") as HTMLElement;
   id.textContent = listing.id;
-  const description = document.getElementById("description") as HTMLElement;
 
+  const description = document.getElementById("description") as HTMLElement;
   description.textContent = listing.description;
 
   const updated = document.getElementById("updated") as HTMLElement;
+  updated.textContent = new Date(listing.updated).toLocaleString()
 
-  updated.textContent = new Date(listing.updated).toLocaleString();
   const title = document.getElementById("title") as HTMLElement;
   title.textContent = listing.title;
 
@@ -54,6 +55,26 @@ export function renderListingDetails(listing: Listing) {
   if (listing.seller?.email) {
     contact.textContent = listing.seller?.email;
   }
+
+  const tagDiv = document.getElementById("tag-div") as HTMLElement;
+    if (listing.tags.length) {
+    const tags = cleanUpTags(listing.tags);
+
+    tags.forEach((tag) => {
+      const pill = document.createElement("span")
+      pill.textContent = tag
+      pill.classList.add("border-2", "border-primary", "rounded-full", "py-1", "px-3", "mx-1")
+
+    tagDiv.append(pill);
+    // tagDiv.textContent = pill
+    })
+    
+
+
+
+  }
+
+
 
   // TODO check again when posts are published
   const placeBidForm = document.getElementById("place-bid-form");

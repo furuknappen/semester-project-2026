@@ -1,9 +1,9 @@
 import { get } from "../api/apiClient";
-import type { Meta, Bids } from "../types";
+import type { Meta, Bid } from "../types";
 import type { Result } from "../utils/result";
 
 export type ListingsResponse = {
-  data: Bids[];
+  data: Bid[];
   mets: Meta;
 };
 

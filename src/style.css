@@ -12,15 +12,16 @@
   }
   .content-container{
     @apply  rounded-xl shadow-card dark:shadow-none text-dark-text dark:text-light-text bg-background-light dark:bg-[#2a2a2c] 
+    border border-gray-200
   }
   .btn{
-    @apply bg-primary text-light-text hover:bg-primary-hover rounded-xl px-5 py-1 text-center active:translate-y-1 md:px-3 md:py-2 
+    @apply bg-primary text-light-text hover:bg-primary-hover rounded-xl px-5 py-1 text-center active:translate-y-1 md:px-3 md:py-2 shadow-card
   }
   .sub-heading{
     @apply font-semibold text-lg mb-2
   }
   body {
-    @apply text-dark-text dark:text-light-text bg-background-light dark:bg-background-dark;
+    @apply text-dark-text dark:text-light-text bg-background-light dark:bg-background-dark 
   }
   .focus{
     @apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current 
@@ -30,12 +31,14 @@
 @theme {
   /* fuchsia-600 */
   --color-primary: #432DD7;
+  --color-primary-light: #432DD7;
+  --color-primary1: #1b1356;
   --color-logo-light: rgb(54, 53, 53);
   --color-logo-dark: #dadbdd;
 
   /* fuchsia-700 */
-  --color-primary-hover: oklch(37.9% 0.146 265.522);
-
+  --color-primary-hover: #2a17a1;
+  /* --color-background-light1: rgb(245, 247, 253); */
   --color-background-light: rgb(248, 248, 248);
   --color-background-dark: #1e1e1e;
 
@@ -46,8 +49,12 @@
   --color-dark-text: oklch(16.227% 0.0606 305.023);
   --c: #2a2a2c;
   --color-line-light: #bec0c4;
+    /* --color-line-light: oklch(96.7% 0.003 264.542); */
   --color-line-dark: #5b5b5b;
 
   --font-arial: Arial, Helvetica, sans-serif;
   --shadow-card:  rgba(50, 50, 93, 0.25) 0px 6px 12px -2px, rgba(0, 0, 0, 0.3) 0px 3px 7px -3px;
+
+/* 
+ --shadow-card: rgba(17, 17, 26, 0.1) 0px 1px 0px, rgba(17, 17, 26, 0.1) 0px 8px 24px, rgba(17, 17, 26, 0.1) 0px 16px 48px; */
 }

@@ -58,6 +58,7 @@ const ClosedEyeIcon = document.getElementById("eye-closed-icon")
 if(passwordInput instanceof HTMLInputElement && toggleButton instanceof HTMLButtonElement) {
   toggleButton.addEventListener("click", () => {
     const isVisible = passwordInput.type === "text"
+    toggleButton.setAttribute("aria-label", isVisible ? "Show password" : "Hide password")
     passwordInput.type = isVisible ? "password" : "text";
     eyeIcon?.classList.toggle("hidden")   
     ClosedEyeIcon?.classList.toggle("hidden")

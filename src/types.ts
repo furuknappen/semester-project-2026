@@ -36,7 +36,7 @@ export type Listing = {
   created: string;
   updated: string;
   endsAt: string;
-  bids?: Bids[];
+  bids?: Bid[];
   seller?: Seller
   _count: {
     bids: number;
@@ -70,7 +70,7 @@ export type Meta = {
   totalCount: number;
 };
 
-export type Bids = {
+export type Bid = {
   id: string;
   amount: number;
   bidder: Bidder
