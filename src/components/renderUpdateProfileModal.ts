@@ -1,7 +1,7 @@
 import {
   putUpdateProfile,
   type UpdateProfileRequest,
-} from "../hooks/putupdateProfile";
+} from "../hooks/putUpdateProfile";
 import type { Profile } from "../types";
 
 export async function renderUpdateProfileModal(profile: Profile) {
