@@ -3,18 +3,15 @@ import type { Listing } from "../types";
 import type { Result } from "../utils/result";
 
 export type newListingRequest = {
-  title: string; 
-  description?: string; 
-  tags?: string[]; 
+  title: string;
+  description?: string;
+  tags?: string[];
   media?: {
     url: string;
     alt: string;
   }[];
-  endsAt:string
-
+  endsAt: string;
 };
-
-
 
 type PostResponse = {
   data: Listing;

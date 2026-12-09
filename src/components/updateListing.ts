@@ -5,7 +5,7 @@ import {
 import type { Listing } from "../types";
 import { getMediaFormForm } from "../utils/getMediaFromForm";
 import { createPhotoEntry } from "./renderCreateListingmodal";
-//accessibility checked 
+//accessibility checked
 export function renderUpdateListingModal(listing: Listing) {
   const updateListingDialog = document.createElement("dialog");
   updateListingDialog.classList.add(
@@ -210,8 +210,6 @@ export function renderUpdateListingModal(listing: Listing) {
     "py-2",
     "ml-8",
   );
-
-
 
   newListingForm.append(
     labelTitle,

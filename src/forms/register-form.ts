@@ -113,18 +113,20 @@ form?.addEventListener("submit", async (e) => {
 
     const result = await registerUser(registrationData);
     if (result.ok) {
-      window.location.href = "../login.html";
+      window.location.href = "./login.html";
     } else {
       const errorP = document.getElementById(
         "form-error",
       ) as HTMLParagraphElement;
-      errorP.classList.add("text-red-500",
-    "px-2",
-    "my-2",
-    "justify-center",
-    "bg-red-200",
-    "rounded-xl",
-    "font-sm",)
+      errorP.classList.add(
+        "text-red-500",
+        "px-2",
+        "my-2",
+        "justify-center",
+        "bg-red-200",
+        "rounded-xl",
+        "font-sm",
+      );
       errorP.textContent = result.error.message;
     }
   }

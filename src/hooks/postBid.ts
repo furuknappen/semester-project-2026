@@ -18,7 +18,7 @@ export async function postBid(
 ): Promise<Result<BidResponse, Error>> {
   try {
     const request: BidRequest = {
-      amount: bidNumber
+      amount: bidNumber,
     };
 
     const response = await post<BidResponse>(

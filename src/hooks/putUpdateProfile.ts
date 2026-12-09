@@ -3,9 +3,9 @@ import type { Media, Meta, Profile } from "../types";
 import type { Result } from "../utils/result";
 
 export type UpdateProfileRequest = {
- bio: string,
-  avatar: Media,
-  banner: Media
+  bio: string;
+  avatar: Media;
+  banner: Media;
 };
 
 type UpdateResponse = {

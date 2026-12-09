@@ -1,6 +1,6 @@
 import type { LoginResponse } from "../api/authService";
 import { getAllListingsByProfile } from "../hooks/getAllListingsByProfile";
-import { localStorageUtil } from "../utils/storageUtils";
+import { localStorageUtil, NO_IMAGE_URL } from "../utils/storageUtils";
 import { startCountdown } from "../utils/timeCountDown";
 
 export async function renderYourListingsList(userName: string) {
@@ -53,13 +53,12 @@ export async function renderYourListingsList(userName: string) {
       const image = document.createElement("img");
       image.classList.add("object-cover", "aspect-9/6", "w-full", "rounded-md");
 
-      const cameraImg = "./public/noImageFound.jpg";
       // console.log(listing.media[0]?.url)
       image.src = listing.media[0]?.url ?? null;
       image.alt = listing.media[0]?.alt ?? "No alt-text provided";
       image.onerror = () => {
         image.onerror = null;
-        image.src = cameraImg;
+        image.src = NO_IMAGE_URL;
       };
       imageDiv.append(image);
 

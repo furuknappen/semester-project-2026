@@ -7,11 +7,11 @@ export type ListingsResponse = {
   mets: Meta;
 };
 
-export async function getAllListings(): Promise<Result<ListingsResponse, Error>> {
+export async function getAllListings(): Promise<
+  Result<ListingsResponse, Error>
+> {
   try {
-    const response = await get<ListingsResponse>(
-      "/auction/listings",
-    );
+    const response = await get<ListingsResponse>("/auction/listings");
 
     if (!response) {
       return {

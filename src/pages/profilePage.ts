@@ -17,12 +17,8 @@ if (profileName) {
 }
 
 async function renderProfilePage(profileName: string) {
-
-  
   renderYourBidsList(profileName);
   renderYourListingsList(profileName);
-
-
 
   const profileImgDiv = document.getElementById(
     "profile-img",
@@ -32,9 +28,9 @@ async function renderProfilePage(profileName: string) {
   if (result.ok) {
     const profile = result.value.data;
 
-    const h1 = document.getElementById("profile-h1") as HTMLHeadingElement
-    h1.textContent = `Profile of ${profile.name}`
-    
+    const h1 = document.getElementById("profile-h1") as HTMLHeadingElement;
+    h1.textContent = `Profile of ${profile.name}`;
+
     const bannerContainer = document.getElementById(
       "banner-container",
     ) as HTMLSpanElement;
@@ -100,10 +96,11 @@ async function renderProfilePage(profileName: string) {
 
     const descriptionText = document.createElement("p");
     if (!profile.bio) {
-      if(profileName == profile.name){descriptionText.textContent = `You have no bio yet`;} else {
-         descriptionText.textContent = `${profile.name} has no bio yet`;
+      if (profileName == profile.name) {
+        descriptionText.textContent = `You have no bio yet`;
+      } else {
+        descriptionText.textContent = `${profile.name} has no bio yet`;
       }
-      
     } else {
       descriptionText.textContent = profile.bio;
     }
@@ -114,8 +111,6 @@ async function renderProfilePage(profileName: string) {
     const loggedInProfile =
       localStorageUtil.load<LoginResponse>("user")?.data.name;
     if (loggedInProfile === profileName) {
-
-      
       const openCreateListingModal = document.createElement("button");
       openCreateListingModal.type = "button";
       openCreateListingModal.classList.add(

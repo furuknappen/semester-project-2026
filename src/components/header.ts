@@ -1,20 +1,19 @@
 import { isLoggedIn, logOut } from "../utils/auth";
 import { localStorageUtil } from "../utils/storageUtils";
-import sunSrc from "../assets/sun.svg"
-import moonSrc from "../assets/moon.svg"
+import sunSrc from "../assets/sun.svg";
+import moonSrc from "../assets/moon.svg";
 
 const root = document.documentElement;
-const sunIcon = document.getElementById("sun-icon") as HTMLImageElement | null
-const moonIcon = document.getElementById("moon-icon") as HTMLImageElement | null
-if(sunIcon) sunIcon.src = sunSrc
-if(moonIcon) moonIcon.src = moonSrc
+const sunIcon = document.getElementById("sun-icon") as HTMLImageElement | null;
+const moonIcon = document.getElementById(
+  "moon-icon",
+) as HTMLImageElement | null;
+if (sunIcon) sunIcon.src = sunSrc;
+if (moonIcon) moonIcon.src = moonSrc;
 
 const themeBtn = document.querySelector("#theme-btn");
 
-
-
 function renderHeader() {
-
   const hamburgerBtn = document.getElementById(
     "hamburger-menu-btn",
   ) as HTMLButtonElement | null;
@@ -24,16 +23,20 @@ function renderHeader() {
 
   if (!hamburgerBtn || !headerLinks) return;
 
-  const sidebarToggle = document.getElementById("sidebar-toggle") as HTMLButtonElement | null
-  if (sidebarToggle && isLoggedIn()) sidebarToggle.hidden = false
+  const sidebarToggle = document.getElementById(
+    "sidebar-toggle",
+  ) as HTMLButtonElement | null;
+  if (sidebarToggle && isLoggedIn()) sidebarToggle.hidden = false;
 
-
-
-  const homeUrl = import.meta.env.BASE_URL
-  const logo = document.getElementById("logo-anchor") as HTMLAnchorElement | null
-  if (logo) logo.href= homeUrl
-   const homeBtn = document.getElementById("home-btn") as HTMLAnchorElement | null
-  if(homeBtn) homeBtn.href= homeUrl
+  const homeUrl = import.meta.env.BASE_URL;
+  const logo = document.getElementById(
+    "logo-anchor",
+  ) as HTMLAnchorElement | null;
+  if (logo) logo.href = homeUrl;
+  const homeBtn = document.getElementById(
+    "home-btn",
+  ) as HTMLAnchorElement | null;
+  if (homeBtn) homeBtn.href = homeUrl;
 
   const isOpen = (): boolean =>
     hamburgerBtn.getAttribute("aria-expanded") === "true";
@@ -112,21 +115,21 @@ function renderHeader() {
     }
   });
 
-
   const currentPath = window.location.pathname;
-  document.querySelectorAll<HTMLAnchorElement>("#header-nav a").forEach((link) => {
-    if(new URL(link.href).pathname === currentPath) {
-      link.setAttribute("aria-current", "page")
-    }
-  })
+  document
+    .querySelectorAll<HTMLAnchorElement>("#header-nav a")
+    .forEach((link) => {
+      if (new URL(link.href).pathname === currentPath) {
+        link.setAttribute("aria-current", "page");
+      }
+    });
 
-
-  
-  const backBtn = document.getElementById("back-btn")
-  if(!backBtn) {return} else {
-    backBtn.addEventListener("click", () => history.back())
+  const backBtn = document.getElementById("back-btn");
+  if (!backBtn) {
+    return;
+  } else {
+    backBtn.addEventListener("click", () => history.back());
   }
-
 }
 
 renderHeader();
@@ -142,5 +145,3 @@ function applyTheme(theme: "dark" | "light") {
     theme === "dark" ? "Switch to lightmode" : "Switch to dark mode",
   );
 }
-
-

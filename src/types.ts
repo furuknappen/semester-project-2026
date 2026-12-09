@@ -1,13 +1,11 @@
-
-
 export type Bidder = {
   name: string;
   email: string;
   bio: string;
-  avatar: Avatar
+  avatar: Avatar;
   banner: Banner;
 };
-export type Seller = Bidder
+export type Seller = Bidder;
 
 export type Banner = {
   url: string;
@@ -37,7 +35,7 @@ export type Listing = {
   updated: string;
   endsAt: string;
   bids?: Bid[];
-  seller?: Seller
+  seller?: Seller;
   _count: {
     bids: number;
   };
@@ -73,23 +71,22 @@ export type Meta = {
 export type Bid = {
   id: string;
   amount: number;
-  bidder: Bidder
+  bidder: Bidder;
   created: string;
-  listing?: Listing
+  listing?: Listing;
 };
 
-
 export type Profile = {
-    name: string,
-    email: string,
-    bio: string,
-    avatar: Avatar,
-    banner:Banner,
-    credits: number,
-    listings?: Listing[],
-    wins?: Listing[]
-    _count: {
-      listings: number,
-      wins: number
-    }
-  }
+  name: string;
+  email: string;
+  bio: string;
+  avatar: Avatar;
+  banner: Banner;
+  credits: number;
+  listings?: Listing[];
+  wins?: Listing[];
+  _count: {
+    listings: number;
+    wins: number;
+  };
+};

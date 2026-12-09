@@ -1,5 +1,3 @@
-
-
 export type Result<T, E = ApiError> = Success<T> | Failure<E>;
 type Success<T> = { ok: true; value: T };
 type Failure<E> = { ok: false; error: E };

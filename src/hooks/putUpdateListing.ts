@@ -2,7 +2,6 @@ import { put } from "../api/apiClient";
 import type { Listing, Media, Meta } from "../types";
 import type { Result } from "../utils/result";
 
-
 export type UpdateRequest = {
   title: string;
   description: string;

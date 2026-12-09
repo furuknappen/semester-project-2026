@@ -16,10 +16,12 @@ let sortMode: SortMode = "all";
 let tagFilter = "";
 const sortSelect = document.getElementById("sort-select") as HTMLSelectElement;
 
-
-const listStatus = document.getElementById("list-status") as HTMLParagraphElement
-function announceCount(count:number): void{
-  listStatus.textContent = count === 0 ? "No lists found" : `Showing ${count} listings`
+const listStatus = document.getElementById(
+  "list-status",
+) as HTMLParagraphElement;
+function announceCount(count: number): void {
+  listStatus.textContent =
+    count === 0 ? "No lists found" : `Showing ${count} listings`;
 }
 
 const tagOptions = document.getElementById(
@@ -64,7 +66,7 @@ async function fetchData(
   if (result.ok) {
     return result.value;
   } else {
-  listStatus.textContent = "could not load listings. Please try again";
+    listStatus.textContent = "Could not load listings. Please try again";
   }
 }
 
@@ -76,7 +78,7 @@ function renderCards(listings: Listing[]): void {
 
   addKnownTags(listings);
   cardsParentDiv.replaceChildren();
-announceCount(listings.length)
+  announceCount(listings.length);
 
   listings.forEach((listing) => {
     const stop = createListing(listing, cardsParentDiv);
