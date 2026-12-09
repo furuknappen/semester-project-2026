@@ -62,7 +62,6 @@ function renderHeader() {
     const profilepageLi = document.createElement("li");
     const profilePageLink = document.createElement("a");
     profilePageLink.textContent = "Profile";
-    //  TODO: fix link so it works everywhere
     profilePageLink.href = `${import.meta.env.BASE_URL}pages/profilePage.html`;
     profilepageLi.append(profilePageLink);
     headerLinks.append(profilepageLi);

@@ -22,7 +22,6 @@ export function addPagination(
   current: number,
   perPage: number,
 ): void {
-  // TODO: add buttons in ts
   fetchPage = fetchData;
   renderFunction = renderCards;
   currentPage = current;

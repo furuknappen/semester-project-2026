@@ -15,10 +15,7 @@ export type Avatar = {
   url: string;
   alt: string;
 };
-// TODO: api sier, postman finner det ikke
-// export type Seller = Profile & {
-//   wins: string[];
-// };
+
 
 export type NewListingRespose = {
   data: Listing;

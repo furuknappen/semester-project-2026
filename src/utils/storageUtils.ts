@@ -1,3 +1,5 @@
+// import noImageUrl from "../assets/noImageFound.jpg";
+
 const createStorage = (storageType: "local" | "session") => {
   const store = storageType === "local" ? localStorage : sessionStorage;
   return {
@@ -25,5 +27,5 @@ const createStorage = (storageType: "local" | "session") => {
 export const localStorageUtil = createStorage("local");
 export const sessionStorageUtil = createStorage("session");
 
-import noImageUrl from "../assets/noImageFound.jpg";
+const noImageUrl = `${import.meta.env.BASE_URL}/public/noImageFound.jpg`
 export const NO_IMAGE_URL: string = noImageUrl;
