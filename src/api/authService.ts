@@ -86,7 +86,7 @@ export async function loginUser(
       };
     }
 
-    return {ok: true, value: response };
+    return { ok: true, value: response };
   } catch (error: unknown) {
     return {
       ok: false,

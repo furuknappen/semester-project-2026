@@ -104,7 +104,7 @@ export function renderCreateListingmodal() {
       .forEach((wrapper) => {
         wrapper.hidden = false;
       });
-      status.textContent = "alt text fields are now shown";
+    status.textContent = "alt text fields are now shown";
   });
 
   const infoP = document.createElement("p");
@@ -131,12 +131,9 @@ export function renderCreateListingmodal() {
   const submitBtn = document.createElement("button");
   submitBtn.type = "submit";
   submitBtn.textContent = "Create listing";
-  submitBtn.classList.add(
-"btn"
-  );
+  submitBtn.classList.add("btn");
 
   buttonDiv.append(cancelBtn, submitBtn);
-
   newListingForm.append(
     labelTitle,
     listingTitle,
@@ -187,10 +184,7 @@ export function renderCreateListingmodal() {
   });
 }
 
-
-export function createPhotoEntry(
-  index: number,
-): HTMLDivElement {
+export function createPhotoEntry(index: number): HTMLDivElement {
   const entry = document.createElement("div");
   entry.classList.add(
     "pt-8",

@@ -1,6 +1,6 @@
 import type { LoginResponse } from "../api/authService";
 import { getAllBidsByProfile } from "../hooks/getAllBidsByProfile";
-import { localStorageUtil } from "../utils/storageUtils";
+import { localStorageUtil, NO_IMAGE_URL } from "../utils/storageUtils";
 import { startCountdown } from "../utils/timeCountDown";
 
 export async function renderYourBidsList(userName: string) {
@@ -48,7 +48,7 @@ export async function renderYourBidsList(userName: string) {
       const listing = listings.find((listing) => listing.id === listingId);
       if (!listing) return;
       const listElement = document.createElement("li");
-  
+
       const listRow = document.createElement("a");
       listRow.href = `./listingDetailsPage.html?id=${encodeURIComponent(listing.id)}`;
       listRow.classList.add("flex", "items-center", "justify-between", "my-1");
@@ -58,7 +58,7 @@ export async function renderYourBidsList(userName: string) {
       const image = document.createElement("img");
       image.classList.add("object-cover", "aspect-9/6", "w-full", "rounded-md");
 
-      const cameraImg = "./public/noImageFound.jpg";
+      const cameraImg = NO_IMAGE_URL;
       image.src = listing.media[0]?.url ?? null;
       image.alt = listing.media[0]?.alt ?? "No alt-text provided";
       image.onerror = () => {

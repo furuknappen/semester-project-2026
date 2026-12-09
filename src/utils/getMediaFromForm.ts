@@ -1,11 +1,11 @@
-
 type ListingMediaRequest = {
   url: string;
   alt: string;
-}
+};
 
-
-export function getMediaFormForm(photoSection: HTMLDivElement): ListingMediaRequest[] {
+export function getMediaFormForm(
+  photoSection: HTMLDivElement,
+): ListingMediaRequest[] {
   const media: ListingMediaRequest[] = [];
 
   photoSection

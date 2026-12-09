@@ -11,7 +11,6 @@ export function renderBidHistory(listing: Listing) {
   caption.textContent = "Bid History";
   caption.classList.add("sub-heading", "text-2xl", "text-left", "ml-4");
 
-
   const thead = document.createElement("thead");
 
   const headingsArray = ["Bidder", "Date", "Bid amount"];
@@ -33,8 +32,8 @@ export function renderBidHistory(listing: Listing) {
   thead.append(headingRow);
   const bids = listing.bids;
 
-  const sortedBids = sortBids(bids, "amount")
-  console.log(sortedBids)
+  const sortedBids = sortBids(bids, "amount");
+  console.log(sortedBids);
   const tbody = document.createElement("tbody");
 
   sortedBids.forEach((bid) => {
@@ -52,9 +51,9 @@ export function renderBidHistory(listing: Listing) {
     amountInfo.classList.add("text-right");
     infoRow.append(bidderInfo, dateInfo, amountInfo);
 
-    const cells= Array.from(infoRow.cells);
+    const cells = Array.from(infoRow.cells);
     cells.forEach((cell) => {
-      cell.classList.add("px-4", "py-2")
+      cell.classList.add("px-4", "py-2");
     });
     thead.append(infoRow);
   });

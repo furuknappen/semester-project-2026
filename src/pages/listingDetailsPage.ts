@@ -16,7 +16,7 @@ const listingId = urlParams.get("id");
 async function renderDetailsPage() {
   if (listingId) {
     const result = await getListingDetails(listingId);
-const parentDiv = document.getElementById("right-side") as HTMLDivElement;
+    const parentDiv = document.getElementById("right-side") as HTMLDivElement;
     if (result.ok) {
       const data = result.value.data;
       renderPhotoGallery(data);
@@ -25,7 +25,6 @@ const parentDiv = document.getElementById("right-side") as HTMLDivElement;
 
       const userName = localStorageUtil.load<LoginResponse>("user")?.data.name;
       if (!userName) return;
-      
 
       if (isLoggedIn()) {
         const balanceSection = document.createElement("section");

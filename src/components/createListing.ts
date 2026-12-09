@@ -1,47 +1,56 @@
 import type { Listing } from "../types";
+import { NO_IMAGE_URL } from "../utils/storageUtils";
 import { startCountdown } from "../utils/timeCountDown";
 
 //accessibility checked
-export function createListing(listing: Listing, parentDiv: HTMLUListElement): () => void {
-
+export function createListing(
+  listing: Listing,
+  parentDiv: HTMLUListElement,
+): () => void {
   parentDiv.classList.add(
     "grid",
     "gap-6",
-   "justify-center",
+    "justify-center",
     "grid-cols-1",
     "mx-auto",
     "md:grid-cols-2",
     "lg:self-center",
     "2xl:grid-cols-3",
   );
-  parentDiv.setAttribute("role", "list")
+  parentDiv.setAttribute("role", "list");
 
   const listingContainer = document.createElement("li");
   const listingDiv = document.createElement("article");
-  listingDiv.classList.add("content-container", "md:max-w-76", "relative", "flex", "flex-col", "h-full" );
+  listingDiv.classList.add(
+    "content-container",
+    "md:max-w-76",
+    "relative",
+    "flex",
+    "flex-col",
+    "h-full",
+  );
 
   const image = document.createElement("img");
   image.classList.add("object-cover", "aspect-9/6", "w-full", "rounded-t-xl");
 
-  const cameraImg = "./public/noImageFound.jpg";
   const imageUrl = listing.media[0]?.url;
-  image.src = imageUrl ? imageUrl : cameraImg
+  image.src = imageUrl ? imageUrl : NO_IMAGE_URL;
   image.alt = listing.media[0]?.alt ?? "";
   image.onerror = () => {
     image.onerror = null;
-    image.src = cameraImg;
-    image.alt = ""
+    image.src = NO_IMAGE_URL;
+    image.alt = "";
   };
 
   const textSection = document.createElement("div");
   textSection.classList.add("p-4", "flex", "flex-col", "flex-1");
 
   const title = document.createElement("h2");
-    title.classList.add("sub-heading", "line-clamp-2", "break-words");
+  title.classList.add("sub-heading", "line-clamp-2", "break-words");
 
   const anchorTag = document.createElement("a");
-  anchorTag.href = `./pages/listingDetailsPage.html?id=${listing.id}` 
-   anchorTag.textContent = listing.title;
+  anchorTag.href = `${import.meta.env.BASE_URL}pages/listingDetailsPage.html?id=${listing.id}`;
+  anchorTag.textContent = listing.title;
   anchorTag.classList.add(
     "after:absolute",
     "after:inset-0",
@@ -75,8 +84,8 @@ export function createListing(listing: Listing, parentDiv: HTMLUListElement): ()
   timeLeft.insertAdjacentHTML("afterbegin", timeIcon);
 
   const timeLabel = document.createElement("span");
-  timeLabel.classList.add("sr-only")
-  timeLabel.textContent = "Time left: "
+  timeLabel.classList.add("sr-only");
+  timeLabel.textContent = "Time left: ";
 
   const timeText = document.createElement("span");
   timeLeft.append(timeLabel, timeText);
@@ -100,7 +109,10 @@ export function createListing(listing: Listing, parentDiv: HTMLUListElement): ()
   );
 
   const highestBidText = document.createElement("dt");
-  highestBidText.classList.add("text-secondary-text-dark", "dark:text-secondary-text-light");
+  highestBidText.classList.add(
+    "text-secondary-text-dark",
+    "dark:text-secondary-text-light",
+  );
   highestBidText.textContent = "Highest bid";
 
   const highestBidNumber = document.createElement("dd");
@@ -119,5 +131,5 @@ export function createListing(listing: Listing, parentDiv: HTMLUListElement): ()
   listingDiv.append(image, textSection);
   listingContainer.append(listingDiv);
   parentDiv.append(listingContainer);
-  return stopCountdown
+  return stopCountdown;
 }

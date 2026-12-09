@@ -1,6 +1,5 @@
 import type { Listing } from "../types";
-
-const CAMERA_FALLBACK = "./public/noImageFound.jpg";
+import { NO_IMAGE_URL } from "../utils/storageUtils";
 
 export function renderPhotoGallery(listing: Listing) {
   const gallerySection = document.getElementById(
@@ -36,11 +35,20 @@ export function renderPhotoGallery(listing: Listing) {
     return;
   }
 
-  if (media.length === 0) return;
+  if (media.length === 0) {
+    mainImage.src = NO_IMAGE_URL;
+    mainImage.alt = "No image available";
+    counter.textContent = "No images";
+    dialogCounter.textContent = "No images";
+    openDialogBtn.disabled = true;
+    return;
+  }
 
   mainImage.onerror = () => {
-    mainImage.onerror = null;
-    mainImage.src = CAMERA_FALLBACK;
+    if (!mainImage.src.endsWith(NO_IMAGE_URL)) mainImage.src = NO_IMAGE_URL;
+  };
+  fullImg.onerror = () => {
+    if (!fullImg.src.endsWith(NO_IMAGE_URL)) fullImg.src = NO_IMAGE_URL;
   };
 
   let index = 0;
@@ -52,9 +60,9 @@ export function renderPhotoGallery(listing: Listing) {
     const item = media[index];
     const alt = item.alt || "No alt text provided";
 
-    mainImage.src = item.url;
+    mainImage.src = item.url || NO_IMAGE_URL;
     mainImage.alt = alt;
-    fullImg.src = item.url;
+    fullImg.src = item.url || NO_IMAGE_URL;
     fullImg.alt = alt;
     openDialogBtn.setAttribute("aria-label", `view full size: ${alt}`);
 
@@ -82,7 +90,11 @@ export function renderPhotoGallery(listing: Listing) {
     imageBtn.addEventListener("click", () => showImage(i));
 
     const image = document.createElement("img");
-    image.src = item.url;
+    image.src = item.url || NO_IMAGE_URL;
+    mainImage.onerror = () => {
+      image.onerror = null;
+      image.src = NO_IMAGE_URL;
+    };
     image.alt = "";
     image.classList.add("object-cover", "aspect-9/6", "w-full", "rounded-2xl");
 
@@ -131,12 +143,10 @@ export function renderPhotoGallery(listing: Listing) {
     prevCarouselBtn instanceof HTMLButtonElement &&
     nextCarouselBtn instanceof HTMLButtonElement
   ) {
-
-    if(listing.media.length <= 4) {
-      prevCarouselBtn.classList.add("hidden")
-      nextCarouselBtn.classList.add("hidden")
+    if (listing.media.length <= 4) {
+      prevCarouselBtn.classList.add("hidden");
+      nextCarouselBtn.classList.add("hidden");
     }
-
 
     const scrollByOne = (direction: 1 | -1): void => {
       const thumb = scroller.querySelector("li");
@@ -147,7 +157,4 @@ export function renderPhotoGallery(listing: Listing) {
     prevCarouselBtn.addEventListener("click", () => scrollByOne(-1));
     nextCarouselBtn.addEventListener("click", () => scrollByOne(1));
   }
-
-  mainImage.src = listing.media[0]?.url ?? null;
-  mainImage.alt = listing.media[0]?.alt ?? "No alt-text provided";
 }

@@ -77,26 +77,27 @@ export function renderListingDetails(listing: Listing) {
     });
   }
 
-  const placeBidForm = document.getElementById("place-bid-form") as HTMLFormElement
+  const placeBidForm = document.getElementById(
+    "place-bid-form",
+  ) as HTMLFormElement;
   const now = new Date();
   const ends = new Date(listing.endsAt);
-   const errorInfoP = document.getElementById(
-      "bid-info",
-    ) as HTMLParagraphElement;
+  const errorInfoP = document.getElementById(
+    "bid-info",
+  ) as HTMLParagraphElement;
 
   if (now > ends) {
     const bidBtn = document.getElementById("submit-bid") as HTMLButtonElement;
     bidBtn.disabled = true;
     bidBtn.classList.add("active:not-translate-y-1", "bg-gray-400");
-        bidBtn.classList.remove("active:not-translate-y-1");
-     errorInfoP.textContent =
-        "Auction has ended, you cant bid on this listing";
-      placeBidForm.append(errorInfoP);
+    bidBtn.classList.remove("active:not-translate-y-1");
+    errorInfoP.textContent = "Auction has ended, you cant bid on this listing";
+    placeBidForm.append(errorInfoP);
   }
 
   placeBidForm?.addEventListener("submit", async (e) => {
     e.preventDefault();
- console.log("click")
+    console.log("click");
     const target = e.currentTarget as HTMLFormElement;
     const formData = new FormData(target);
     const data = Object.fromEntries(formData) as unknown as { bid: string };

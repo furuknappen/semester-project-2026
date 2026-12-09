@@ -118,9 +118,7 @@ export async function renderUpdateProfileModal(profile: Profile) {
   const submitBtn = document.createElement("button");
   submitBtn.type = "submit";
   submitBtn.textContent = "Save changes";
-  submitBtn.classList.add(
-  "btn"
-  );
+  submitBtn.classList.add("btn");
 
   buttonDiv.append(cancelBtn, submitBtn);
 

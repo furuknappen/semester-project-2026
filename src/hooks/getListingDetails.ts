@@ -2,7 +2,6 @@ import { get } from "../api/apiClient";
 import type { Listing } from "../types";
 import type { Result } from "../utils/result";
 
-
 export type SingleListingResponse = {
   data: Listing;
   meta: object;

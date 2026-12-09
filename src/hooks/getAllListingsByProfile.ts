@@ -7,7 +7,9 @@ export type ListingsResponse = {
   mets: Meta;
 };
 
-export async function getAllListingsByProfile(name: string): Promise<Result<ListingsResponse, Error>> {
+export async function getAllListingsByProfile(
+  name: string,
+): Promise<Result<ListingsResponse, Error>> {
   try {
     const response = await get<ListingsResponse>(
       `/auction/profiles/${name}/listings?_bids=true`,

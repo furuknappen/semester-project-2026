@@ -3,7 +3,7 @@ import { getAllBidsByProfile } from "../hooks/getAllBidsByProfile";
 import { getOneProfile } from "../hooks/getOneProfile";
 import type { Profile } from "../types";
 import { isLoggedIn } from "../utils/auth";
-import { localStorageUtil } from "../utils/storageUtils";
+import { localStorageUtil, NO_IMAGE_URL } from "../utils/storageUtils";
 import { startCountdown } from "../utils/timeCountDown";
 
 const toggleSidebarBtn = document.getElementById(
@@ -20,8 +20,8 @@ if (
   const setOpen = (open: boolean, { returnFocus = true } = {}): void => {
     sidebarRoot.dataset.open = String(open);
     toggleSidebarBtn.setAttribute("aria-expanded", String(open));
-    setBackGroundInsert(open)
-   
+    setBackGroundInsert(open);
+
     if (open) {
       sidebarRoot.querySelector<HTMLElement>("button, a, [tabindex]")?.focus();
     } else if (returnFocus) {
@@ -39,28 +39,28 @@ if (
     }
   });
 
- const setBackGroundInsert = (open: boolean): void => {
-   const isSmallScreen = window.matchMedia("(max-width: 63.99rem)").matches;
-   const shouldBlock = open && isSmallScreen
+  const setBackGroundInsert = (open: boolean): void => {
+    const isSmallScreen = window.matchMedia("(max-width: 63.99rem)").matches;
+    const shouldBlock = open && isSmallScreen;
 
-   const keep= new Set<Element>()
-   for(const start of [sidebarRoot, toggleSidebarBtn]) {
-    let el: Element | null = start
-    while (el) {
-      keep.add(el)
-      el= el.parentElement
-    }
-   }
-   keep.forEach((node) => {
-    for(const child of Array.from(node.children)){
-      const isPartOfSidebar = sidebarRoot.contains(child) || toggleSidebarBtn.contains(child)
-      if(!keep.has(child) && !isPartOfSidebar){
-        child.toggleAttribute("inert", shouldBlock)
+    const keep = new Set<Element>();
+    for (const start of [sidebarRoot, toggleSidebarBtn]) {
+      let el: Element | null = start;
+      while (el) {
+        keep.add(el);
+        el = el.parentElement;
       }
     }
-   });
- };
- 
+    keep.forEach((node) => {
+      for (const child of Array.from(node.children)) {
+        const isPartOfSidebar =
+          sidebarRoot.contains(child) || toggleSidebarBtn.contains(child);
+        if (!keep.has(child) && !isPartOfSidebar) {
+          child.toggleAttribute("inert", shouldBlock);
+        }
+      }
+    });
+  };
 
   document.addEventListener(
     "click",
@@ -75,7 +75,7 @@ if (
         !toggleSidebarBtn.contains(target) &&
         !sidebarRoot.contains(target)
       ) {
-        event.preventDefault()
+        event.preventDefault();
         event.stopPropagation();
         setOpen(false, { returnFocus: false });
       }
@@ -84,7 +84,7 @@ if (
   );
 
   window.matchMedia("(min-width: 64rem)").addEventListener("change", (e) => {
-    if (e.matches) setBackGroundInsert(false)
+    if (e.matches) setBackGroundInsert(false);
   });
 
   renderSidebar(sidebarRoot);
@@ -97,7 +97,7 @@ async function renderSidebar(sidebarRoot: HTMLElement): Promise<void> {
 
   if (result.ok) {
     const profile = result.value.data;
-    const populatedBalance =  populateBalance(profile);
+    const populatedBalance = populateBalance(profile);
     const populatedListDiv = await populateList(profile.name);
 
     sidebarRoot.append(populatedBalance, populatedListDiv);
@@ -132,16 +132,14 @@ export function populateBalance(user: Profile): HTMLElement {
   return balanceSection;
 }
 
-async function populateList(
-  userName: string,
-): Promise<HTMLDivElement> {
+async function populateList(userName: string): Promise<HTMLDivElement> {
   const sidebarListDiv = document.createElement("div");
   sidebarListDiv.classList.add(
     "content-container",
     "divide-y",
     "divide-line-light",
     "p-4",
-    "mb-4"
+    "mb-4",
   );
 
   const listHeading = document.createElement("h2");
@@ -180,11 +178,10 @@ async function populateList(
       const image = document.createElement("img");
       image.classList.add("object-cover", "aspect-9/6", "w-full", "rounded-md");
 
-      const cameraImg = "./public/noImageFound.jpg";
-      image.src = listing.media[0]?.url ?? cameraImg;
+      image.src = listing.media[0]?.url ?? NO_IMAGE_URL;
       image.alt = "";
       image.onerror = () => {
-        image.src = cameraImg;
+        image.src = NO_IMAGE_URL;
         image.onerror = null;
       };
 

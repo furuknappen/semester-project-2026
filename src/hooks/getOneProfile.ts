@@ -1,4 +1,3 @@
-
 import { get } from "../api/apiClient";
 import type { Profile } from "../types";
 import type { Result } from "../utils/result";

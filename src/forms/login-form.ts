@@ -27,14 +27,16 @@ document
       const errorP = document.getElementById(
         "form-error",
       ) as HTMLParagraphElement;
-      errorP.classList.add("text-red-500",
-    "px-2",
-    "my-2",
-   
-    "justify-center",
-    "bg-red-200",
-    "rounded-xl",
-    "font-sm",)
+      errorP.classList.add(
+        "text-red-500",
+        "px-2",
+        "my-2",
+
+        "justify-center",
+        "bg-red-200",
+        "rounded-xl",
+        "font-sm",
+      );
       errorP.textContent = result.error.message;
     }
   });
@@ -48,20 +50,24 @@ function addUserInfoLocalStorage(user: LoginResponse): void {
   localStorageUtil.save("accessToken", user.data.accessToken);
 }
 
+const passwordInput = document.getElementById("login-password");
+const toggleButton = document.getElementById("toggle-password");
 
-const passwordInput = document.getElementById("login-password")
-const toggleButton = document.getElementById("toggle-password")
+const eyeIcon = document.getElementById("eye-icon");
+const ClosedEyeIcon = document.getElementById("eye-closed-icon");
 
-const eyeIcon = document.getElementById("eye-icon")
-const ClosedEyeIcon = document.getElementById("eye-closed-icon")
-
-if(passwordInput instanceof HTMLInputElement && toggleButton instanceof HTMLButtonElement) {
+if (
+  passwordInput instanceof HTMLInputElement &&
+  toggleButton instanceof HTMLButtonElement
+) {
   toggleButton.addEventListener("click", () => {
-    const isVisible = passwordInput.type === "text"
-    toggleButton.setAttribute("aria-label", isVisible ? "Show password" : "Hide password")
+    const isVisible = passwordInput.type === "text";
+    toggleButton.setAttribute(
+      "aria-label",
+      isVisible ? "Show password" : "Hide password",
+    );
     passwordInput.type = isVisible ? "password" : "text";
-    eyeIcon?.classList.toggle("hidden")   
-    ClosedEyeIcon?.classList.toggle("hidden")
-
-  })
+    eyeIcon?.classList.toggle("hidden");
+    ClosedEyeIcon?.classList.toggle("hidden");
+  });
 }
