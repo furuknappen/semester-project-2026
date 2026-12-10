@@ -211,6 +211,8 @@ export function renderUpdateListingModal(listing: Listing) {
     "ml-8",
   );
 
+  buttonDiv.append(cancelBtn, submitBtn);
+
   newListingForm.append(
     labelTitle,
     listingTitle,

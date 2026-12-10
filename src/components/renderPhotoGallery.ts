@@ -5,7 +5,7 @@ export function renderPhotoGallery(listing: Listing) {
   const gallerySection = document.getElementById(
     "gallery-section",
   ) as HTMLElement;
-  console.log("rendering...", listing.media[1]);
+
   const media = listing.media;
 
   const openDialogBtn = document.getElementById("gallery-open");

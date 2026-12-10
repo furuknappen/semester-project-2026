@@ -4,11 +4,6 @@ import {
 } from "../hooks/postNewListing";
 import { getMediaFormForm } from "../utils/getMediaFromForm";
 
-// type ListingMediaRequest = {
-//   url: string;
-//   alt: string;
-// }
-
 export function renderCreateListingmodal() {
   const createListingDialog = document.createElement("dialog");
   createListingDialog.classList.add(
@@ -171,13 +166,12 @@ export function renderCreateListingmodal() {
       media: getMediaFormForm(photoSection),
       endsAt: new Date(listingTime.value).toISOString(),
     };
-    // console.log(body);
+
     const result = await postNewListing(body);
 
     if (result.ok) {
-      // window.location.reload();
-      // console.log(result);
       createListingDialog.close();
+      window.location.reload();
     } else {
       infoP.textContent = result.error.message;
     }

@@ -48,7 +48,7 @@ export type CreateListingRequirement = {
   description?: string;
   tags?: [string];
   media?: Media[];
-  endsAt: string; // Required - Instance of new Date()
+  endsAt: string; //Instance of new Date()
 };
 
 export type BidAmount = {

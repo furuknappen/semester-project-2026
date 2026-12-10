@@ -208,19 +208,18 @@ async function renderProfilePage(profileName: string) {
       !(fullImg instanceof HTMLImageElement) ||
       !(closeDialogBtn instanceof HTMLButtonElement)
     ) {
-      // .textContent = "Gallery elements missing";
       return;
     }
 
     openBannerDialogBtn.addEventListener("click", () => {
-      console.log("click");
+   
       fullImg.src = profile.banner.url;
       fullImg.alt = profile.banner.alt;
       dialog.showModal();
     });
 
     openPicDialogBtn.addEventListener("click", () => {
-      console.log("click");
+  
       fullImg.src = profile.avatar.url;
       fullImg.alt = profile.avatar.alt;
       dialog.showModal();

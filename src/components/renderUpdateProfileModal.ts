@@ -37,14 +37,11 @@ export async function renderUpdateProfileModal(profile: Profile) {
   profileBio.classList.add("input-field");
   profileBio.value = profile.bio;
 
-  // imgage and alt section
+  // image and alt section
   const urlLabel = document.createElement("label");
   urlLabel.classList.add("ml-2", "font-semibold");
   urlLabel.htmlFor = `profile-img`;
   urlLabel.textContent = `Profile picture`;
-
-  // const inputDiv = document.createElement("div");
-  // inputDiv.classList.add("flex", "flex-row");
 
   const urlInput = document.createElement("input");
   urlInput.type = "url";
@@ -70,9 +67,6 @@ export async function renderUpdateProfileModal(profile: Profile) {
   urlBannerLabel.classList.add("ml-2", "font-semibold");
   urlBannerLabel.htmlFor = `profile-img`;
   urlBannerLabel.textContent = `Banner picture`;
-
-  // const inputDiv = document.createElement("div");
-  // inputDiv.classList.add("flex", "flex-row");
 
   const urlBannerInput = document.createElement("input");
   urlBannerInput.type = "url";

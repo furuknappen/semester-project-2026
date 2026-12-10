@@ -43,7 +43,7 @@ export async function renderYourBidsList(userName: string) {
       .map((bid) => bid.listing)
       .filter((listing) => !!listing);
     const uniqueListings = new Set(listings.map((listing) => listing.id));
-    // debugger
+
     uniqueListings.forEach((listingId) => {
       const listing = listings.find((listing) => listing.id === listingId);
       if (!listing) return;
