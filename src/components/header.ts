@@ -33,6 +33,11 @@ function renderHeader() {
     "logo-anchor",
   ) as HTMLAnchorElement | null;
   if (logo) logo.href = homeUrl;
+
+    const logoFooter = document.getElementById(
+    "logo-anchor-footer",
+  ) as HTMLAnchorElement | null;
+  if (logoFooter) logoFooter.href = homeUrl;
   const homeBtn = document.getElementById(
     "home-btn",
   ) as HTMLAnchorElement | null;
