@@ -34,7 +34,7 @@ function renderHeader() {
   ) as HTMLAnchorElement | null;
   if (logo) logo.href = homeUrl;
 
-    const logoFooter = document.getElementById(
+  const logoFooter = document.getElementById(
     "logo-anchor-footer",
   ) as HTMLAnchorElement | null;
   if (logoFooter) logoFooter.href = homeUrl;

@@ -212,14 +212,12 @@ async function renderProfilePage(profileName: string) {
     }
 
     openBannerDialogBtn.addEventListener("click", () => {
-   
       fullImg.src = profile.banner.url;
       fullImg.alt = profile.banner.alt;
       dialog.showModal();
     });
 
     openPicDialogBtn.addEventListener("click", () => {
-  
       fullImg.src = profile.avatar.url;
       fullImg.alt = profile.avatar.alt;
       dialog.showModal();
