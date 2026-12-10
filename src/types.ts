@@ -16,6 +16,7 @@ export type Avatar = {
   alt: string;
 };
 
+
 export type NewListingRespose = {
   data: Listing;
   meta: Meta;
