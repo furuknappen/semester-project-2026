@@ -47,8 +47,6 @@ export async function registerUser(
   }
 }
 
-// ..................................
-
 export interface LoginResponse {
   data: {
     name: string;

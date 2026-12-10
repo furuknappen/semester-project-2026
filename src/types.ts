@@ -15,10 +15,6 @@ export type Avatar = {
   url: string;
   alt: string;
 };
-// TODO: api sier, postman finner det ikke
-// export type Seller = Profile & {
-//   wins: string[];
-// };
 
 export type NewListingRespose = {
   data: Listing;
@@ -51,7 +47,7 @@ export type CreateListingRequirement = {
   description?: string;
   tags?: [string];
   media?: Media[];
-  endsAt: string; // Required - Instance of new Date()
+  endsAt: string; //Instance of new Date()
 };
 
 export type BidAmount = {

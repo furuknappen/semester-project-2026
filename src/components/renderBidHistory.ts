@@ -33,7 +33,6 @@ export function renderBidHistory(listing: Listing) {
   const bids = listing.bids;
 
   const sortedBids = sortBids(bids, "amount");
-  console.log(sortedBids);
   const tbody = document.createElement("tbody");
 
   sortedBids.forEach((bid) => {

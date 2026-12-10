@@ -53,7 +53,6 @@ export async function renderYourListingsList(userName: string) {
       const image = document.createElement("img");
       image.classList.add("object-cover", "aspect-9/6", "w-full", "rounded-md");
 
-      // console.log(listing.media[0]?.url)
       image.src = listing.media[0]?.url ?? null;
       image.alt = listing.media[0]?.alt ?? "No alt-text provided";
       image.onerror = () => {

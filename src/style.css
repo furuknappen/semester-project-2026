@@ -29,17 +29,14 @@
 }
 
 @theme {
-  /* fuchsia-600 */
   --color-primary: #432dd7;
   --color-primary-light: #432dd7;
   --color-primary1: #1b1356;
   --color-logo-light: rgb(54, 53, 53);
   --color-logo-dark: #dadbdd;
 
-  /* fuchsia-700 */
   --color-primary-hover: #2a17a1;
-  /* --color-background-light1: rgb(245, 247, 253); */
-  --color-background-light: rgb(248, 248, 248);
+  --color-background-light: hsl(0, 0%, 97%);
   --color-background-dark: #1e1e1e;
 
   /* color of most svgs */
@@ -49,14 +46,11 @@
   --color-dark-text: oklch(16.227% 0.0606 305.023);
   --c: #2a2a2c;
   --color-line-light: #bec0c4;
-  /* --color-line-light: oklch(96.7% 0.003 264.542); */
+
   --color-line-dark: #5b5b5b;
 
   --font-arial: Arial, Helvetica, sans-serif;
   --shadow-card:
     rgba(50, 50, 93, 0.25) 0px 6px 12px -2px,
     rgba(0, 0, 0, 0.3) 0px 3px 7px -3px;
-
-  /* 
- --shadow-card: rgba(17, 17, 26, 0.1) 0px 1px 0px, rgba(17, 17, 26, 0.1) 0px 8px 24px, rgba(17, 17, 26, 0.1) 0px 16px 48px; */
 }

@@ -73,7 +73,6 @@ export function renderListingDetails(listing: Listing) {
       );
 
       tagDiv.append(pill);
-      // tagDiv.textContent = pill
     });
   }
 
@@ -97,7 +96,7 @@ export function renderListingDetails(listing: Listing) {
 
   placeBidForm?.addEventListener("submit", async (e) => {
     e.preventDefault();
-    console.log("click");
+  
     const target = e.currentTarget as HTMLFormElement;
     const formData = new FormData(target);
     const data = Object.fromEntries(formData) as unknown as { bid: string };

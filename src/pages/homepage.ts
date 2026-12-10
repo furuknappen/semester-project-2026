@@ -6,7 +6,7 @@ import {
 } from "../hooks/getPaginatedAllListings.ts";
 import { getSearchResult } from "../hooks/getSearchResult.ts";
 import type { Listing } from "../types.ts";
-// Accessibility checked
+
 const currentPage = 1;
 const POSTS_PER_PAGE = 30;
 
