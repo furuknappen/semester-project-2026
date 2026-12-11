@@ -1,7 +1,9 @@
 # La Subasta - Online auction house
 
 La Subasta is an online Auction house website that lets you publish listings, look at others listings and bid on listings. This website is responsive for mobile to desktop and everything in between. It is also accessible and comes in both light mode and dark mode.
-|Light mode  | dark mode  |
+
+Live DEMO: https://furuknappen.github.io/semester-project-2026/index.html
+|Light mode  | Dark mode  |
 |------------ | ------------|
 |<img width="361" height="790" alt="homepage-mob-light" src="https://github.com/user-attachments/assets/ca3f5357-c69b-422a-a2a4-e2e517c0e3ed" />|<img width="360" height="790" alt="homepage-mob-dark" src="https://github.com/user-attachments/assets/36f36efc-3d02-4fbc-97fe-fc2bb1ca8b9d" />|
 |<img width="363" height="789" alt="details1-mob-light" src="https://github.com/user-attachments/assets/5c777bfe-05aa-4b16-901c-24f10c69563d" />|<img width="361" height="789" alt="details1-mob-dark" src="https://github.com/user-attachments/assets/19091f88-56d4-4ba7-b2fd-7693a8ae446d" />|
