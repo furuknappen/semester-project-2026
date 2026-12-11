@@ -1,5 +1,6 @@
 import { postBid } from "../hooks/postBid";
 import type { Listing } from "../types";
+import { isLoggedIn } from "../utils/auth";
 import { cleanUpTags } from "../utils/CleanUpTags";
 import { startCountdown } from "../utils/timeCountDown";
 
@@ -36,7 +37,10 @@ export function renderListingDetails(listing: Listing) {
   const seller = document.getElementById("seller") as HTMLAnchorElement;
   if (listing.seller?.name) {
     seller.textContent = listing.seller?.name;
-    seller.href = `./profilePage.html?name=${listing.seller.name}`;
+    if (isLoggedIn()) {
+      seller.classList.add("underline", "underline-offset-4");
+      seller.href = `./profilePage.html?name=${listing.seller.name}`;
+    }
   }
 
   const id = document.getElementById("sale-id") as HTMLElement;
@@ -79,6 +83,9 @@ export function renderListingDetails(listing: Listing) {
   const placeBidForm = document.getElementById(
     "place-bid-form",
   ) as HTMLFormElement;
+  if (!isLoggedIn()) {
+    placeBidForm.classList.add("hidden");
+  }
   const now = new Date();
   const ends = new Date(listing.endsAt);
   const errorInfoP = document.getElementById(
